@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CursorProject — Document Q&A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <div class="logo">◇</div>
+        <div>
+          <h1>Document Q&A</h1>
+          <p class="subtitle">Local RAG · Ollama + Chroma</p>
+        </div>
+      </header>
+
+      <section class="upload-section">
+        <label class="upload-zone" id="upload-zone" for="file-input">
+          <input type="file" id="file-input" accept=".pdf,.docx,.txt" hidden />
+          <span class="upload-icon">↑</span>
+          <span class="upload-text">Drop a file here or click to upload</span>
+          <span class="upload-hint">PDF, DOCX, TXT</span>
+        </label>
+        <div id="upload-status" class="upload-status hidden"></div>
+      </section>
+
+      <section class="documents-section">
+        <div class="section-title">
+          <span>Indexed documents</span>
+          <button type="button" id="refresh-docs" class="btn-icon" title="Refresh">↻</button>
+        </div>
+        <ul id="document-list" class="document-list">
+          <li class="empty-state">No documents yet</li>
+        </ul>
+      </section>
+
+      <footer class="status-bar" id="status-bar">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Checking Ollama…</span>
+      </footer>
+    </aside>
+
+    <main class="chat-panel">
+      <div class="chat-messages" id="chat-messages">
+        <div class="welcome">
+          <h2>Ask your documents</h2>
+          <p>Upload PDF, Word, or text files on the left, then ask questions here. Answers are grounded in your indexed content with source citations.</p>
+        </div>
+      </div>
+
+      <form class="chat-input-form" id="chat-form">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="Ask a question about your documents…"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="send-btn" class="btn-send" disabled>
+          <span class="send-label">Send</span>
+          <span class="send-spinner hidden"></span>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
